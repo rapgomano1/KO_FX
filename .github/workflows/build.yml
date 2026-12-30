@@ -1,0 +1,15 @@
+name: Compilar KO FX
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -G "Visual Studio 17 2022" -A x64
+      - run: cmake --build build --config Release --parallel
+      - run: choco install innosetup --version=6.3.3 --allow-downgrade -y
+      - run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\KO_FX.iss'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KO_FX_SETUP
+          path: dist/KO_FX_SETUP.exe
